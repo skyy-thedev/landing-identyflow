@@ -269,68 +269,59 @@ function initFaqAccordion() {
 function initDemoTabs() {
     const demoNav = document.querySelectorAll('.demo-nav-btn');
     const demoSlides = document.querySelectorAll('.demo-slide');
-    
+
     if (!demoNav.length || !demoSlides.length) return;
-    
-    demoNav.forEach(btn => {
+
+    // Os ids vêm dos próprios botões (antes eram fixos no código e não batiam
+    // com as abas depois de trocar o conteúdo).
+    const demoIds = Array.from(demoNav).map(btn => btn.dataset.demo);
+    let atual = 0;
+
+    function mostrar(indice) {
+        atual = indice;
+        const alvo = demoIds[indice];
+        demoNav.forEach(btn => {
+            const ativo = btn.dataset.demo === alvo;
+            btn.classList.toggle('active', ativo);
+            btn.setAttribute('aria-selected', ativo ? 'true' : 'false');
+        });
+        demoSlides.forEach(slide => {
+            slide.classList.toggle('active', slide.id === `demo-${alvo}`);
+        });
+    }
+
+    // Giro automático até a primeira interação. Antes, o giro "clicava" no
+    // botão e o clique desligava o próprio giro: ele avançava uma vez e parava.
+    let autoRotate = null;
+    let interagiu = false;
+
+    function startAutoRotate() {
+        if (autoRotate || interagiu) return;
+        autoRotate = setInterval(() => mostrar((atual + 1) % demoIds.length), 6000);
+    }
+
+    function stopAutoRotate() {
+        clearInterval(autoRotate);
+        autoRotate = null;
+    }
+
+    demoNav.forEach((btn, indice) => {
         btn.addEventListener('click', function() {
-            const targetDemo = this.dataset.demo;
-            
-            // Update active states
-            demoNav.forEach(navBtn => navBtn.classList.remove('active'));
-            this.classList.add('active');
-            
-            // Show target slide
-            demoSlides.forEach(slide => {
-                slide.classList.remove('active');
-                if (slide.id === `demo-${targetDemo}`) {
-                    slide.classList.add('active');
-                }
-            });
+            interagiu = true;
+            stopAutoRotate();
+            mostrar(indice);
         });
     });
-    
-    // Auto-rotate demo slides every 5 seconds (optional)
-    let autoRotate = null;
+
     const demoSection = document.getElementById('demo');
-    
-    function startAutoRotate() {
-        let currentIndex = 0;
-        const demoIds = ['dashboard', 'mobile', 'admin'];
-        
-        autoRotate = setInterval(() => {
-            currentIndex = (currentIndex + 1) % demoIds.length;
-            const targetBtn = document.querySelector(`[data-demo="${demoIds[currentIndex]}"]`);
-            if (targetBtn) targetBtn.click();
-        }, 6000);
-    }
-    
-    function stopAutoRotate() {
-        if (autoRotate) {
-            clearInterval(autoRotate);
-            autoRotate = null;
-        }
-    }
-    
-    // Start auto-rotate when section is in view
-    if (demoSection) {
+    if (demoSection && 'IntersectionObserver' in window) {
         const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    startAutoRotate();
-                } else {
-                    stopAutoRotate();
-                }
-            });
+            entries.forEach(entry => (entry.isIntersecting ? startAutoRotate() : stopAutoRotate()));
         }, { threshold: 0.3 });
-        
         observer.observe(demoSection);
     }
-    
-    // Stop auto-rotate on manual interaction
-    demoNav.forEach(btn => {
-        btn.addEventListener('click', stopAutoRotate);
-    });
+
+    mostrar(0);
 }
 
 /* ========================================
@@ -566,9 +557,9 @@ document.addEventListener('DOMContentLoaded', initScrollProgress);
    CONSOLE BRANDING
    ======================================== */
 console.log(`
-%c IdentyFlow %c Sistema Inteligente de Gestão Educacional 
+%c IdentyFlow %c Venda seus cursos sem comissão 
 
-  🎓 Transformando a educação profissional
+  🎓 Página de venda, Portal do Aluno e turmas no mesmo lugar
   🌐 www.identyflow.com.br
   
 `, 

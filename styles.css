@@ -1369,6 +1369,7 @@ section {
 
 .roi-course .roi-bar-value {
     color: var(--charcoal-dark);
+    text-shadow: none;
 }
 
 .roi-bar-label {
@@ -2313,5 +2314,86 @@ section {
     section {
         padding: 2rem 0;
         page-break-inside: avoid;
+    }
+}
+
+/* ========================================
+   2026-09 — CONTA DA COMISSÃO, 3 PLANOS, CLINIC, RODAPÉ
+   ======================================== */
+.roi-bar-fill-42 { height: 42%; }
+.roi-bar-fill-58 { height: 58%; }
+
+.roi-nota {
+    max-width: 760px;
+    margin: var(--space-8) auto 0;
+    text-align: center;
+    font-size: var(--text-sm);
+    color: #5b6275;
+    line-height: 1.6;
+}
+
+.pricing-grid.pricing-grid-3 {
+    max-width: 1140px;
+}
+
+@media (min-width: 1024px) {
+    .pricing-grid.pricing-grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Entre 768 e 1023px: dois cards em cima, o Pro ocupa a linha de baixo */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .pricing-grid.pricing-grid-3 .pricing-card:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+.pricing-clinic {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    max-width: 760px;
+    margin: var(--space-8) auto 0;
+    padding: var(--space-6);
+    background: var(--white);
+    border: 1px dashed #c9cfdc;
+    border-radius: var(--radius-xl);
+}
+
+.pricing-clinic h4 {
+    font-size: var(--text-lg);
+    margin: var(--space-2) 0;
+}
+
+.pricing-clinic p {
+    font-size: var(--text-sm);
+    color: #5b6275;
+}
+
+.pricing-clinic-tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: rgba(123, 93, 250, 0.12);
+    color: var(--flow-purple);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+@media (min-width: 640px) {
+    .pricing-clinic {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+@media (min-width: 768px) {
+    .footer-grid.footer-grid-4 {
+        grid-template-columns: 2fr 1fr 1fr 1.5fr;
     }
 }
