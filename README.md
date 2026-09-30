@@ -128,38 +128,20 @@ Apenas um navegador web moderno é necessário para visualizar a página.
 
 ## 🌐 Deployment
 
-### Opção 1: Hospedagem Estática (Recomendado)
+O site está na **Vercel**, no projeto `identyflow-site` (time
+`skyy-thedevs-projects`), com os domínios `www.identyflow.com.br` e
+`identyflow.com.br`. O repositório continua **privado** — o GitHub Pages foi
+desligado (ele não publica repositório privado no plano gratuito).
 
-A página pode ser hospedada em qualquer serviço de hospedagem estática:
+Para publicar uma nova versão:
 
-#### Netlify
-1. Faça login em [netlify.com](https://netlify.com)
-2. Arraste a pasta do projeto para o dashboard
-3. Pronto! URL gerada automaticamente
+```bash
+npx vercel@latest deploy --prod --scope skyy-thedevs-projects
+```
 
-#### Vercel
-1. Instale Vercel CLI: `npm i -g vercel`
-2. Execute `vercel` na pasta do projeto
-3. Siga as instruções
-
-#### GitHub Pages
-1. Crie um repositório no GitHub
-2. Faça push do código
-3. Vá em Settings > Pages
-4. Selecione a branch main
-5. Acesse pelo URL fornecido
-
-### Opção 2: Servidor Web Tradicional
-
-1. Faça upload dos arquivos via FTP/SFTP
-2. Configure o servidor para servir `index.html`
-3. Configure HTTPS (recomendado)
-
-### Opção 3: AWS S3 + CloudFront
-
-1. Crie um bucket S3 com website hosting
-2. Faça upload dos arquivos
-3. Configure CloudFront para CDN e HTTPS
+DNS (Registro.br): `identyflow.com.br` → A `76.76.21.21` e
+`www.identyflow.com.br` → CNAME `cname.vercel-dns.com`. O `app.` continua
+apontando para o projeto `identyflow` (o sistema).
 
 ---
 
